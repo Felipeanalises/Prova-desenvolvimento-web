@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+
+    <!-- Faz a página funcionar corretamente em celulares -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Alter Ego Web</title>
+
+    <style>
+
+        /*
+        Estilo principal do body.
+        Define fonte, cor de fundo e espaçamento da página.
+        */
+        #sc_felipe_body {
+
+            margin: 0;
+
+            font-family: Arial, Helvetica, sans-serif;
+
+            background-color: #e3e3e3;
+
+            transition: 0.5s;
+        }
+
+        /*
+        Container principal.
+        Usa Flexbox para organizar os cards.
+        */
+        .sc_felipe_container {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            justify-content: center;
+
+            gap: 20px;
+
+            padding: 20px;
+        }
+
+        /*
+        Classe dos cards.
+        Define tamanho, cor, borda e sombra.
+        */
+        .sc_felipe_card {
+
+            background-color: white;
+
+            width: 300px;
+
+            padding: 20px;
+
+            border-radius: 10px;
+
+            text-align: center;
+
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+
+            transition: 0.5s;
+        }
+
+        /*
+        Classe da imagem do perfil.
+        Controla tamanho e formato circular.
+        */
+        .sc_felipe_foto {
+
+            width: 150px;
+
+            height: 150px;
+
+            border-radius: 50%;
+
+            object-fit: cover;
+        }
+
+        /*
+        Estilo do botão de transformação.
+        */
+        #sc_felipe_btn_transformar {
+
+            display: block;
+
+            margin: 20px auto;
+
+            padding: 15px 25px;
+
+            border: none;
+
+            border-radius: 10px;
+
+            background-color: #222;
+
+            color: white;
+
+            font-size: 18px;
+
+            cursor: pointer;
+
+            transition: 0.5s;
+        }
+
+        /*
+        Efeito ao passar o mouse no botão.
+        */
+        #sc_felipe_btn_transformar:hover {
+
+            background-color: #444;
+        }
+
+        /*
+        Classe usada quando a página entra
+        no modo herói.
+        */
+        .sc_felipe_heroi {
+
+            background-color: #111;
+
+            color: white;
+        }
+        /*
+        Muda a aparência dos cards
+        quando estiver no modo herói.
+        */
+        .sc_felipe_heroi .sc_felipe_card {
+
+        background-color: #222;
+
+        color: white;
+        }
+
+        /*
+        Media Query para telas pequenas.
+        Faz os cards ficarem empilhados.
+        */
+        @media (max-width: 768px) {
+
+            .sc_felipe_container {
+
+                flex-direction: column;
+
+                align-items: center;
+            }
+
+            .sc_felipe_card {
+
+                width: 90%;
+            }
+        }
+
+    </style>
+</head>
+
+<body id="sc_felipe_body">
+
+    <!-- Container principal -->
+    <main class="sc_felipe_container">
+
+        <!-- Card principal -->
+        <section class="sc_felipe_card">
+
+            <!-- Foto do perfil -->
+            <img id="sc_felipe_foto"
+                src="avatar.jpeg"
+                alt="Foto do perfil"
+                class="sc_felipe_foto">
+
+            <!-- Nome -->
+            <h1 id="sc_felipe_nome">
+                Felipe Pedrosa Campos
+            </h1>
+
+            <!-- Idade -->
+            <p id="sc_felipe_idade">
+                19 anos
+            </p>
+
+        </section>
+
+        <!-- Card hobby -->
+        <section class="sc_felipe_card">
+
+            <h2>Hobby</h2>
+
+            <p id="sc_felipe_hobby">
+                - Gosto de ler revistas em quadrinhos e colecionar action figures de super heróis.<br><br>
+                - Sair com meus amigos<br><br>
+                - Ir ao cinema.<br><br>
+                - Andar de bicicleta para me exercitar e distrair a mente.<br><br>
+                - Maratonar séries<br><br>
+                - Aprender coisas novas e desafiadoras<br><br>
+                - Desenhar<br><br>
+            </p>
+
+        </section>
+
+        <!-- Card descrição -->
+        <section class="sc_felipe_card">
+
+            <h2>Sobre Mim</h2>
+
+            <p id="sc_felipe_descricao">
+                Faço ADS na Santa Casa, e trabalho em uma loja de materiais elétricos.<br><br>
+                
+                Sou considerado por muitos o melhor no meu serviço (melhor carregador de caixas da Santa Efigênia),
+                e sou conhecido como Costelinha.<br><br>
+                
+                Gosto de rir e de fazer os outros bem.<br><br>
+                
+                Sou uma pessoa curiosa e empatica, minha função no planeta terra
+                é ajudar os outros.<br><br>
+            </p>
+
+        </section>
+
+        <!-- Card comida -->
+        <section class="sc_felipe_card">
+
+            <h2>Comida Favorita</h2>
+
+            <p id="sc_felipe_comida">
+                Minha comida favorita é o arroz com farofa, e tulipas de frango, preparado pela minha mãe.
+            </p>
+
+        </section>
+
+        <!-- Card extra 1 -->
+        <section class="sc_felipe_card">
+
+            <h2>Filme Favorito</h2>
+
+            <p id="sc_felipe_filme">
+                Como se fosse a primeira vez
+            </p>
+
+        </section>
+
+        <!-- Card extra 2 -->
+        <section class="sc_felipe_card">
+
+            <h2>Sonho</h2>
+
+            <p id="sc_felipe_sonho">
+                Conseguir me establecer, viver e poder prover uma vida boa pra minha mãe
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- Botão de transformação -->
+    <button id="sc_felipe_btn_transformar"
+        onclick="sc_felipe_transformar()">
+
+        Transformar!
+
+    </button>
+
+    <script>
+
+        /*
+        Variável que controla a transformação.
+        */
+        let sc_felipe_transformado = false;
+
+        /*
+        Função responsável por alternar
+        entre identidade real e herói.
+        */
+        function sc_felipe_transformar() {
+
+            // Captura os elementos HTML
+            const nome = document.getElementById("sc_felipe_nome");
+
+            const idade = document.getElementById("sc_felipe_idade");
+
+            const hobby = document.getElementById("sc_felipe_hobby");
+
+            const comida = document.getElementById("sc_felipe_comida");
+
+            const descricao = document.getElementById("sc_felipe_descricao");
+
+            const filme = document.getElementById("sc_felipe_filme");
+
+            const sonho = document.getElementById("sc_felipe_sonho");
+
+            const foto = document.getElementById("sc_felipe_foto");
+
+            const body = document.getElementById("sc_felipe_body");
+
+            /*
+            Se estiver no real,
+            transforma em herói.
+            */
+            if (sc_felipe_transformado === false) {
+
+                nome.innerText = "Eu sou o Batman";
+
+                idade.innerText = "idade secreta";
+
+                hobby.innerHTML = `Não tenho hobbies. Tenho treinamento. Tenho vigilância. Gotham não me permite distrações.<br>
+                                    Quando não estou combatendo o crime, estou me preparando para ele.<br>
+                                    O que você chama de hobby… eu chamo de necessidade.<br><br>
+                                    No final das contas meu hobby é proteger Gotham e prender o Coringa`;
+
+                comida.innerText = "Não tenho";
+
+                descricao.innerHTML = `Eu sou a vingança escondida nas sombras, o medo necessário para frear criminosos.<br><br>
+                                        “Eu sou o Batman.”<br>
+                                        “Mostre-me as evidências.”<br>
+                                        “O crime não dorme. Eu também não posso.”<br>
+                                        “Você vai falar… de um jeito ou de outro.”<br>
+                                        “Eu não sou um herói. Sou um aviso.”`;
+                filme.innerText =
+                    "Não tenho";
+
+                sonho.innerText =
+                    "Uma Gothan sem crimes.";
+
+                foto.src =
+                    "batman.jpeg";
+
+                body.classList.add("sc_felipe_heroi");
+
+                sc_felipe_transformado = true;
+            }
+
+            /*
+            Caso já esteja transformado,
+            volta para minha identidade real.
+            */
+            else {
+
+                nome.innerText =
+                    "Felipe Pedrosa Campos";
+
+                idade.innerText =
+                    "19 anos";
+
+                hobby.innerHTML =
+                    `- Gosto de ler revistas em quadrinhos e colecionar action figures de super heróis.<br><br>
+                    - Sair com meus amigos<br><br>
+                    - Ir ao cinema.<br><br>
+                    - Andar de bicicleta para me exercitar e distrair a mente.<br><br>
+                    - Maratonar séries<br><br>
+                    - Aprender coisas novas e desafiadoras<br><br>
+                    - Desenhar`;
+
+                comida.innerText =
+                    "Minha comida favorita é o arroz com farofa, e tulipas de frango, preparado pela minha mãe.";
+
+                descricao.innerHTML =
+                    `Faço ADS na Santa Casa, e trabalho em uma loja de materiais elétricos.<br><br>
+
+                    Sou considerado por muitos o melhor no meu serviço 
+                    (melhor carregador de caixas da Santa Efigênia),
+                    e sou conhecido como Costelinha.<br><br>
+
+                    Gosto de rir e de fazer os outros bem.<br><br>
+
+                    Sou uma pessoa curiosa e empática, minha função no planeta Terra
+                    é ajudar os outros.`;
+
+                filme.innerText =
+                    "Como se fosse a primeira vez";
+
+                sonho.innerText =
+                    "Conseguir me establecer, viver e poder prover uma vida boa pra minha mãe";
+
+                foto.src =
+                    "avatar.jpeg";
+
+                body.classList.remove("sc_felipe_heroi");
+
+                sc_felipe_transformado = false;
+            }
+        }
+
+    </script>
+
+</body>
+
+</html>
